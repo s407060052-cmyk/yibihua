@@ -1,0 +1,11 @@
+﻿{
+    "name":  "one-line-meet",
+    "version":  "0.1.0",
+    "private":  true,
+    "type":  "module",
+    "scripts":  {
+                    "start":  "node server.js",
+                    "check":  "node --check server.js \u0026\u0026 node --check src/main.js \u0026\u0026 node --check src/game/levels.js \u0026\u0026 node --check src/game/physics.js \u0026\u0026 node --check src/game/renderer.js \u0026\u0026 node --check src/game/state.js",
+                    "verify-levels":  "node scripts/verify-levels.mjs"
+                }
+}

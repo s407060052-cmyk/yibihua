@@ -1,0 +1,321 @@
+:root {
+  color-scheme: light;
+  font-family:
+    Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --paper: #f7f4ea;
+  --ink: #242323;
+  --line: #303338;
+  --mint: #66c6a2;
+  --rose: #ee6f83;
+  --gold: #f2b744;
+  --blue: #5d8fc9;
+  --panel: rgba(255, 255, 255, 0.9);
+  --shadow: 0 18px 60px rgba(44, 39, 28, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #ded8c6;
+  color: var(--ink);
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.game-shell {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 100vw;
+  height: 100dvh;
+  background:
+    linear-gradient(rgba(53, 91, 132, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 91, 132, 0.05) 1px, transparent 1px),
+    var(--paper);
+  background-size: 32px 32px;
+}
+
+.topbar {
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 44px minmax(130px, 1fr) minmax(120px, 210px) 86px 44px 44px 44px;
+  gap: 10px;
+  align-items: center;
+  min-height: 72px;
+  padding: 12px 16px;
+  background: rgba(247, 244, 234, 0.86);
+  border-bottom: 1px solid rgba(38, 38, 34, 0.12);
+  backdrop-filter: blur(16px);
+}
+
+.level-title {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.level-title strong,
+.level-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.level-title strong {
+  font-size: 17px;
+}
+
+.level-title span {
+  color: rgba(36, 35, 35, 0.66);
+  font-size: 13px;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(36, 35, 35, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 6px 18px rgba(44, 39, 28, 0.08);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+  background: #ffffff;
+  outline: 2px solid rgba(93, 143, 201, 0.28);
+}
+
+.icon-button.next {
+  background: #25333a;
+  color: #fff;
+}
+
+.icon-button:disabled {
+  cursor: default;
+  opacity: 0.36;
+}
+
+.ink-meter {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  color: rgba(36, 35, 35, 0.72);
+  font-weight: 700;
+}
+
+.ink-meter div {
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(36, 35, 35, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.ink-meter i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue), var(--mint));
+  transition: width 120ms ease;
+}
+
+.stars {
+  min-width: 80px;
+  color: var(--gold);
+  font-size: 24px;
+  letter-spacing: 0;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(120, 86, 14, 0.12);
+}
+
+.play-area {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 14px;
+}
+
+#gameCanvas {
+  width: min(100%, calc((100dvh - 100px) * 1.5));
+  max-width: 1280px;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  touch-action: none;
+  border: 1px solid rgba(36, 35, 35, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 252, 244, 0.86);
+  box-shadow: var(--shadow);
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 10px 14px;
+  border: 1px solid rgba(36, 35, 35, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 30px rgba(44, 39, 28, 0.13);
+  color: rgba(36, 35, 35, 0.76);
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.result {
+  position: absolute;
+  inset: auto auto 50%;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(360px, calc(100vw - 36px));
+  padding: 20px;
+  border: 1px solid rgba(36, 35, 35, 0.12);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  transform: translateY(50%);
+  text-align: center;
+  backdrop-filter: blur(14px);
+}
+
+.result h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.result p {
+  margin: 0;
+  color: rgba(36, 35, 35, 0.68);
+}
+
+.result-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+
+.result-actions button {
+  height: 42px;
+  border-radius: 8px;
+  background: #25333a;
+  color: #fff;
+  font-weight: 700;
+}
+
+.result-actions button:first-child {
+  background: rgba(36, 35, 35, 0.12);
+  color: var(--ink);
+}
+
+.level-picker {
+  position: absolute;
+  z-index: 6;
+  top: 84px;
+  left: 16px;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 104px);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid rgba(36, 35, 35, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.93);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.level-grid button {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border: 1px solid rgba(36, 35, 35, 0.14);
+  border-radius: 8px;
+  background: rgba(247, 244, 234, 0.86);
+  font-weight: 800;
+}
+
+.level-grid button.active {
+  background: #25333a;
+  color: #fff;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    grid-template-columns: 40px minmax(100px, 1fr) 92px 70px 40px 40px 40px;
+    gap: 6px;
+    min-height: 64px;
+    padding: 10px;
+  }
+
+  .icon-button {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+
+  .level-title strong {
+    font-size: 15px;
+  }
+
+  .level-title span {
+    display: none;
+  }
+
+  .ink-meter {
+    grid-template-columns: 42px 1fr;
+    font-size: 13px;
+  }
+
+  .stars {
+    min-width: 70px;
+    font-size: 20px;
+  }
+
+  .play-area {
+    padding: 8px;
+  }
+
+  #gameCanvas {
+    width: 100%;
+  }
+}

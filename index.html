@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>一笔相遇</title>
+    <link rel="icon" href="./src/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="topbar" aria-label="游戏控制">
+        <button class="icon-button" id="levelButton" title="选择关卡" aria-label="选择关卡">☰</button>
+        <div class="level-title">
+          <strong id="levelName">一笔相遇</strong>
+          <span id="levelGoal">让两个小球相遇</span>
+        </div>
+        <div class="ink-meter" aria-label="剩余墨水">
+          <span id="inkLabel">100%</span>
+          <div><i id="inkFill"></i></div>
+        </div>
+        <div class="stars" id="stars" aria-label="星级">☆☆☆</div>
+        <button class="icon-button" id="hintButton" title="提示" aria-label="提示">?</button>
+        <button class="icon-button" id="restartButton" title="重开" aria-label="重开">↻</button>
+        <button class="icon-button next" id="nextButton" title="下一关" aria-label="下一关">›</button>
+      </section>
+
+      <section class="play-area">
+        <canvas id="gameCanvas" width="960" height="640" aria-label="一笔相遇游戏画布"></canvas>
+        <div class="toast" id="toast" role="status">按住拖动，画线；墨水只看总长度</div>
+        <div class="result hidden" id="resultPanel">
+          <h1 id="resultTitle">相遇成功</h1>
+          <p id="resultText">剩余墨水 100%</p>
+          <div class="result-actions">
+            <button id="resultRestart">重试</button>
+            <button id="resultNext">下一关</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="level-picker hidden" id="levelPicker" aria-label="关卡选择">
+        <div class="picker-header">
+          <strong>选择关卡</strong>
+          <button class="icon-button" id="closePicker" title="关闭" aria-label="关闭">×</button>
+        </div>
+        <div class="level-grid" id="levelGrid"></div>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
+
